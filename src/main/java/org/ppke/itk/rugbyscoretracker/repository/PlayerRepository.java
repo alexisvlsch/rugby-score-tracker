@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface PlayerRepository extends JpaRepository<Player, Long> {
 
-    List<Player> findByTeamIdOrderByShirtNumber(Long teamId);
+    /** Spring Data builds the SQL from the method name: WHERE team_id = ? ORDER BY position, last_name. */
+    List<Player> findByTeamIdOrderByPositionAscLastNameAsc(Long teamId);
 }
