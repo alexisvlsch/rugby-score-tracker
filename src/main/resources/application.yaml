@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: rugby-score-tracker
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rugby
+    username: rugby
+    password: rugby
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway owns the schema, Hibernate only checks it
+    open-in-view: false
+  data:
+    web:
+      pageable:
+        size-parameter: limit   # ?limit=10 instead of Spring's default ?size=10
+        max-page-size: 100
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

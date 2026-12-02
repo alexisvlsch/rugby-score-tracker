@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rugby
+      POSTGRES_USER: rugby
+      POSTGRES_PASSWORD: rugby
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # same DB client as in the course: http://localhost:15432 (admin@pgadmin.com / password)
+  # connection from pgAdmin: host "db", port 5432, user/password "rugby"
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@pgadmin.com
+      PGADMIN_DEFAULT_PASSWORD: password
+    ports:
+      - "15432:80"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
