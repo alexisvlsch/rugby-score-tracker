@@ -31,4 +31,8 @@ public class Player {
 
     @Column(name = "shirt_number")
     private Integer shirtNumber;
+
+    /** Country code: "FRA" for French players, otherwise e.g. "SCO", "ARG". */
+    @Column(nullable = false, length = 3)
+    private String nationality;
 }
