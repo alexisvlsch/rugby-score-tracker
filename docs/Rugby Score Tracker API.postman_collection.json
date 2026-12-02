@@ -1,0 +1,1787 @@
+{
+  "info": {
+    "_postman_id": "afe31257-3228-475c-8fce-d65d38ef326a",
+    "name": "Rugby Score Tracker API",
+    "description": "Top 14 fixtures, results, standings and rosters",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44909881"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "teams",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "players",
+                  "item": [
+                    {
+                      "name": "players",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/teams/:id/players",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "teams",
+                            ":id",
+                            "players"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/teams/:id/players",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "teams",
+                                ":id",
+                                "players"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": 71,\n    \"firstName\": \"string\",\n    \"lastName\": \"string\",\n    \"position\": \"string\",\n    \"nationality\": \"string\"\n  },\n  {\n    \"id\": 7102,\n    \"firstName\": \"string\",\n    \"lastName\": \"string\",\n    \"position\": \"string\",\n    \"nationality\": \"string\"\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "logo",
+                  "item": [
+                    {
+                      "name": "logo",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "image/png"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/teams/:id/logo",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "teams",
+                            ":id",
+                            "logo"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "image/png"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/teams/:id/logo",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "teams",
+                                ":id",
+                                "logo"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "image/png"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "string"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "get",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/teams/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "teams",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/teams/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "teams",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 7814,\n  \"name\": \"string\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "update",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"strin\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/teams/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "teams",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"strin\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/teams/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "teams",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 7814,\n  \"name\": \"string\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/teams/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "teams",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/teams/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "teams",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "list",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/teams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "teams"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: basic",
+                        "key": "Authorization",
+                        "value": "Basic <credentials>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/teams",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "teams"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 8631,\n    \"name\": \"string\",\n    \"shortName\": \"string\",\n    \"city\": \"string\",\n    \"stadium\": \"string\"\n  },\n  {\n    \"id\": 2615,\n    \"name\": \"string\",\n    \"shortName\": \"string\",\n    \"city\": \"string\",\n    \"stadium\": \"string\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"strin\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/teams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "teams"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: basic",
+                        "key": "Authorization",
+                        "value": "Basic <credentials>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"strin\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/teams",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "teams"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 7814,\n  \"name\": \"string\",\n  \"shortName\": \"string\",\n  \"city\": \"string\",\n  \"stadium\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "matches",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "get 1",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/matches/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "matches",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/matches/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "matches",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 4618,\n  \"competitionId\": 9978,\n  \"competition\": \"string\",\n  \"round\": 190,\n  \"kickoff\": \"1975-02-03T14:20:56.569Z\",\n  \"homeTeamId\": 3869,\n  \"homeTeam\": \"string\",\n  \"awayTeamId\": 2471,\n  \"awayTeam\": \"string\",\n  \"homeScore\": 8926,\n  \"awayScore\": 8221,\n  \"homeTries\": 642,\n  \"awayTries\": 3225,\n  \"status\": \"FINISHED\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "update 1",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"awayTeamId\": 4623,\n  \"competitionId\": 2242,\n  \"homeTeamId\": 8434,\n  \"kickoff\": \"1986-12-10T17:58:19.345Z\",\n  \"round\": 2795,\n  \"status\": \"SCHEDULED\",\n  \"homeScore\": 2186,\n  \"awayScore\": 9584,\n  \"homeTries\": 1683,\n  \"awayTries\": 5057\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/matches/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "matches",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"awayTeamId\": 4623,\n  \"competitionId\": 2242,\n  \"homeTeamId\": 8434,\n  \"kickoff\": \"1986-12-10T17:58:19.345Z\",\n  \"round\": 2795,\n  \"status\": \"SCHEDULED\",\n  \"homeScore\": 2186,\n  \"awayScore\": 9584,\n  \"homeTries\": 1683,\n  \"awayTries\": 5057\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/matches/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "matches",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 4618,\n  \"competitionId\": 9978,\n  \"competition\": \"string\",\n  \"round\": 190,\n  \"kickoff\": \"1975-02-03T14:20:56.569Z\",\n  \"homeTeamId\": 3869,\n  \"homeTeam\": \"string\",\n  \"awayTeamId\": 2471,\n  \"awayTeam\": \"string\",\n  \"homeScore\": 8926,\n  \"awayScore\": 8221,\n  \"homeTries\": 642,\n  \"awayTries\": 3225,\n  \"status\": \"FINISHED\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete 1",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/matches/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "matches",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2711"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/matches/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "matches",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "list 1",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/matches?competitionId=2711&round=7402&page=0&limit=10&sort=kickoff,DESC",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "matches"
+                  ],
+                  "query": [
+                    {
+                      "key": "competitionId",
+                      "value": "2711"
+                    },
+                    {
+                      "key": "round",
+                      "value": "7402"
+                    },
+                    {
+                      "description": "Zero-based page index (0..N)",
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "description": "The size of the page to be returned",
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "description": "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+                      "key": "sort",
+                      "value": "kickoff,DESC"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: basic",
+                        "key": "Authorization",
+                        "value": "Basic <credentials>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/matches?competitionId=2711&round=7402&page=0&limit=10&sort=kickoff,DESC",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "matches"
+                      ],
+                      "query": [
+                        {
+                          "key": "competitionId",
+                          "value": "2711"
+                        },
+                        {
+                          "key": "round",
+                          "value": "7402"
+                        },
+                        {
+                          "description": "Zero-based page index (0..N)",
+                          "key": "page",
+                          "value": "0"
+                        },
+                        {
+                          "description": "The size of the page to be returned",
+                          "key": "limit",
+                          "value": "10"
+                        },
+                        {
+                          "description": "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+                          "key": "sort",
+                          "value": "kickoff,DESC"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"content\": [\n    {\n      \"id\": 9486,\n      \"competitionId\": 7035,\n      \"competition\": \"string\",\n      \"round\": 556,\n      \"kickoff\": \"1963-03-08T02:05:36.706Z\",\n      \"homeTeamId\": 1027,\n      \"homeTeam\": \"string\",\n      \"awayTeamId\": 3444,\n      \"awayTeam\": \"string\",\n      \"homeScore\": 9749,\n      \"awayScore\": 3772,\n      \"homeTries\": 2033,\n      \"awayTries\": 4556,\n      \"status\": \"FINISHED\"\n    },\n    {\n      \"id\": 5500,\n      \"competitionId\": 1432,\n      \"competition\": \"string\",\n      \"round\": 8441,\n      \"kickoff\": \"1977-08-17T22:03:56.386Z\",\n      \"homeTeamId\": 3087,\n      \"homeTeam\": \"string\",\n      \"awayTeamId\": 9074,\n      \"awayTeam\": \"string\",\n      \"homeScore\": 1623,\n      \"awayScore\": 6514,\n      \"homeTries\": 2806,\n      \"awayTries\": 6224,\n      \"status\": \"SCHEDULED\"\n    }\n  ],\n  \"page\": 9295,\n  \"limit\": 6387,\n  \"totalElements\": 933,\n  \"totalPages\": 806\n}"
+                }
+              ]
+            },
+            {
+              "name": "create 1",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"awayTeamId\": 4623,\n  \"competitionId\": 2242,\n  \"homeTeamId\": 8434,\n  \"kickoff\": \"1986-12-10T17:58:19.345Z\",\n  \"round\": 2795,\n  \"status\": \"SCHEDULED\",\n  \"homeScore\": 2186,\n  \"awayScore\": 9584,\n  \"homeTries\": 1683,\n  \"awayTries\": 5057\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/matches",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "matches"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: basic",
+                        "key": "Authorization",
+                        "value": "Basic <credentials>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"awayTeamId\": 4623,\n  \"competitionId\": 2242,\n  \"homeTeamId\": 8434,\n  \"kickoff\": \"1986-12-10T17:58:19.345Z\",\n  \"round\": 2795,\n  \"status\": \"SCHEDULED\",\n  \"homeScore\": 2186,\n  \"awayScore\": 9584,\n  \"homeTries\": 1683,\n  \"awayTries\": 5057\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/matches",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "matches"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 4618,\n  \"competitionId\": 9978,\n  \"competition\": \"string\",\n  \"round\": 190,\n  \"kickoff\": \"1975-02-03T14:20:56.569Z\",\n  \"homeTeamId\": 3869,\n  \"homeTeam\": \"string\",\n  \"awayTeamId\": 2471,\n  \"awayTeam\": \"string\",\n  \"homeScore\": 8926,\n  \"awayScore\": 8221,\n  \"homeTries\": 642,\n  \"awayTries\": 3225,\n  \"status\": \"FINISHED\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "users",
+          "item": [
+            {
+              "name": "me",
+              "item": [
+                {
+                  "name": "favorites",
+                  "item": [
+                    {
+                      "name": "{teamId}",
+                      "item": [
+                        {
+                          "name": "add Favorite",
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/users/me/favorites/:teamId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "users",
+                                "me",
+                                "favorites",
+                                ":teamId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "teamId",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "response": [
+                            {
+                              "name": "OK",
+                              "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  },
+                                  {
+                                    "description": "Added as a part of security scheme: basic",
+                                    "key": "Authorization",
+                                    "value": "Basic <credentials>"
+                                  }
+                                ],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/users/me/favorites/:teamId",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "users",
+                                    "me",
+                                    "favorites",
+                                    ":teamId"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "teamId",
+                                      "value": "2711"
+                                    }
+                                  ]
+                                }
+                              },
+                              "status": "OK",
+                              "code": 200,
+                              "_postman_previewlanguage": "text",
+                              "header": [
+                                {
+                                  "key": "Content-Type",
+                                  "value": "*/*"
+                                }
+                              ],
+                              "cookie": [],
+                              "body": "{\n  \"id\": 6068,\n  \"username\": \"string\",\n  \"role\": \"USER\",\n  \"favoriteTeams\": [\n    {\n      \"id\": 2702,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    },\n    {\n      \"id\": 7782,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    }\n  ]\n}"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "remove Favorite",
+                          "request": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/users/me/favorites/:teamId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "users",
+                                "me",
+                                "favorites",
+                                ":teamId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "teamId",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "response": [
+                            {
+                              "name": "OK",
+                              "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                  {
+                                    "key": "Accept",
+                                    "value": "*/*"
+                                  },
+                                  {
+                                    "description": "Added as a part of security scheme: basic",
+                                    "key": "Authorization",
+                                    "value": "Basic <credentials>"
+                                  }
+                                ],
+                                "url": {
+                                  "raw": "{{baseUrl}}/api/users/me/favorites/:teamId",
+                                  "host": [
+                                    "{{baseUrl}}"
+                                  ],
+                                  "path": [
+                                    "api",
+                                    "users",
+                                    "me",
+                                    "favorites",
+                                    ":teamId"
+                                  ],
+                                  "variable": [
+                                    {
+                                      "key": "teamId",
+                                      "value": "2711"
+                                    }
+                                  ]
+                                }
+                              },
+                              "status": "OK",
+                              "code": 200,
+                              "_postman_previewlanguage": "text",
+                              "header": [
+                                {
+                                  "key": "Content-Type",
+                                  "value": "*/*"
+                                }
+                              ],
+                              "cookie": [],
+                              "body": "{\n  \"id\": 6068,\n  \"username\": \"string\",\n  \"role\": \"USER\",\n  \"favoriteTeams\": [\n    {\n      \"id\": 2702,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    },\n    {\n      \"id\": 7782,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    }\n  ]\n}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "favorites",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/users/me/favorites",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "users",
+                            "me",
+                            "favorites"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/users/me/favorites",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "users",
+                                "me",
+                                "favorites"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": 8631,\n    \"name\": \"string\",\n    \"shortName\": \"string\",\n    \"city\": \"string\",\n    \"stadium\": \"string\"\n  },\n  {\n    \"id\": 2615,\n    \"name\": \"string\",\n    \"shortName\": \"string\",\n    \"city\": \"string\",\n    \"stadium\": \"string\"\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "matches",
+                  "item": [
+                    {
+                      "name": "my Matches",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/users/me/matches",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "users",
+                            "me",
+                            "matches"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/users/me/matches",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "users",
+                                "me",
+                                "matches"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": 7504,\n    \"competitionId\": 8339,\n    \"competition\": \"string\",\n    \"round\": 2829,\n    \"kickoff\": \"1954-01-06T20:27:54.810Z\",\n    \"homeTeamId\": 7006,\n    \"homeTeam\": \"string\",\n    \"awayTeamId\": 2419,\n    \"awayTeam\": \"string\",\n    \"homeScore\": 4217,\n    \"awayScore\": 3101,\n    \"homeTries\": 9415,\n    \"awayTries\": 8955,\n    \"status\": \"FINISHED\"\n  },\n  {\n    \"id\": 5347,\n    \"competitionId\": 6770,\n    \"competition\": \"string\",\n    \"round\": 690,\n    \"kickoff\": \"1996-09-05T00:53:10.490Z\",\n    \"homeTeamId\": 2743,\n    \"homeTeam\": \"string\",\n    \"awayTeamId\": 6323,\n    \"awayTeam\": \"string\",\n    \"homeScore\": 1032,\n    \"awayScore\": 108,\n    \"homeTries\": 5324,\n    \"awayTries\": 7836,\n    \"status\": \"SCHEDULED\"\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "register",
+              "item": [
+                {
+                  "name": "register",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/auth/register",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "auth",
+                        "register"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Created",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/auth/register",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "auth",
+                            "register"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 6068,\n  \"username\": \"string\",\n  \"role\": \"USER\",\n  \"favoriteTeams\": [\n    {\n      \"id\": 2702,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    },\n    {\n      \"id\": 7782,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    }\n  ]\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "me",
+              "item": [
+                {
+                  "name": "me",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/auth/me",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "auth",
+                        "me"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: basic",
+                            "key": "Authorization",
+                            "value": "Basic <credentials>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/auth/me",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "auth",
+                            "me"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 6068,\n  \"username\": \"string\",\n  \"role\": \"USER\",\n  \"favoriteTeams\": [\n    {\n      \"id\": 2702,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    },\n    {\n      \"id\": 7782,\n      \"name\": \"string\",\n      \"shortName\": \"string\",\n      \"city\": \"string\",\n      \"stadium\": \"string\"\n    }\n  ]\n}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "competitions",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "standings",
+                  "item": [
+                    {
+                      "name": "standings",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/competitions/:id/standings",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "competitions",
+                            ":id",
+                            "standings"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/competitions/:id/standings",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "competitions",
+                                ":id",
+                                "standings"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"rank\": 427,\n    \"teamId\": 7352,\n    \"team\": \"string\",\n    \"played\": 7517,\n    \"won\": 3221,\n    \"drawn\": 4549,\n    \"lost\": 2529,\n    \"pointsFor\": 3331,\n    \"pointsAgainst\": 8429,\n    \"pointsDifference\": 4150,\n    \"bonusPoints\": 7319,\n    \"points\": 8784\n  },\n  {\n    \"rank\": 6253,\n    \"teamId\": 7819,\n    \"team\": \"string\",\n    \"played\": 2955,\n    \"won\": 9182,\n    \"drawn\": 6420,\n    \"lost\": 8642,\n    \"pointsFor\": 7619,\n    \"pointsAgainst\": 7238,\n    \"pointsDifference\": 8982,\n    \"bonusPoints\": 5632,\n    \"points\": 9996\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "standings.pdf",
+                  "item": [
+                    {
+                      "name": "standings Pdf",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/pdf"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/competitions/:id/standings.pdf",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "competitions",
+                            ":id",
+                            "standings.pdf"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2711"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/pdf"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: basic",
+                                "key": "Authorization",
+                                "value": "Basic <credentials>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/competitions/:id/standings.pdf",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "competitions",
+                                ":id",
+                                "standings.pdf"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "2711"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/pdf"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "string"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "list 2",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/competitions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "competitions"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: basic",
+                        "key": "Authorization",
+                        "value": "Basic <credentials>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/competitions",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "competitions"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 8953,\n    \"name\": \"string\",\n    \"season\": \"string\",\n    \"bonusRule\": \"WORLD_RUGBY\"\n  },\n  {\n    \"id\": 2399,\n    \"name\": \"string\",\n    \"season\": \"string\",\n    \"bonusRule\": \"WORLD_RUGBY\"\n  }\n]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
