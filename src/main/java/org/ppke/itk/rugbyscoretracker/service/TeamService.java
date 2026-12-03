@@ -75,17 +75,30 @@ public class TeamService {
                 .toList();
     }
 
-    /** The team's own logo if one was stored, otherwise a default image shipped with the app. */
+    /**
+     * Logo of a team, in this order:
+     * 1. the logo stored in the database (team.logo), if any;
+     * 2. the file resources/images/logos/{teamId}.png shipped with the app;
+     * 3. a default image.
+     */
     @Transactional(readOnly = true)
     public byte[] getLogo(Long teamId) {
         Team team = getTeam(teamId);
         if (team.getLogo() != null) {
             return team.getLogo();
         }
+        ClassPathResource teamLogo = new ClassPathResource("images/logos/" + teamId + ".png");
+        if (teamLogo.exists()) {
+            return read(teamLogo);
+        }
+        return read(new ClassPathResource("images/default-logo.png"));
+    }
+
+    private byte[] read(ClassPathResource resource) {
         try {
-            return new ClassPathResource("images/default-logo.png").getContentAsByteArray();
+            return resource.getContentAsByteArray();
         } catch (IOException e) {
-            throw new UncheckedIOException("Default logo not found", e);
+            throw new UncheckedIOException("Cannot read " + resource.getPath(), e);
         }
     }
 
