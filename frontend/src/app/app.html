@@ -1,0 +1,25 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">🏉 Rugby Score Tracker</a>
+
+  @if (auth.isLoggedIn()) {
+    <nav>
+      <a routerLink="/matches" routerLinkActive="active">Matches</a>
+      <a routerLink="/standings" routerLinkActive="active">Standings</a>
+      <a routerLink="/teams" routerLinkActive="active">Teams</a>
+      <a routerLink="/my-matches" routerLinkActive="active">My matches</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin/matches/new" routerLinkActive="active">+ New match</a>
+      }
+    </nav>
+    <div class="user">
+      <span>{{ auth.user()?.username }}
+        @if (auth.isAdmin()) { <span class="badge">ADMIN</span> }
+      </span>
+      <button class="btn btn-light" (click)="auth.logout()">Log out</button>
+    </div>
+  }
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

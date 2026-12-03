@@ -1,0 +1,66 @@
+<div class="title-row">
+  <h1>Matches</h1>
+  @if (auth.isAdmin()) {
+    <a class="btn btn-primary" routerLink="/admin/matches/new">+ New match</a>
+  }
+</div>
+
+<div class="filters">
+  <label>Round
+    <input type="number" min="1" [(ngModel)]="round" (change)="applyFilters()" placeholder="all" />
+  </label>
+  <label>Sort
+    <select [(ngModel)]="sort" (change)="applyFilters()">
+      <option value="kickoff,desc">Newest first</option>
+      <option value="kickoff,asc">Oldest first</option>
+      <option value="round,asc">Round</option>
+    </select>
+  </label>
+  <label>Per page
+    <select [(ngModel)]="limit" (change)="applyFilters()">
+      <option [ngValue]="5">5</option>
+      <option [ngValue]="10">10</option>
+      <option [ngValue]="20">20</option>
+    </select>
+  </label>
+</div>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (page(); as p) {
+  <table class="table">
+    <tr><th>Date</th><th>Round</th><th>Home</th><th>Score</th><th>Away</th><th>Status</th>
+      @if (auth.isAdmin()) { <th></th> }
+    </tr>
+    @for (match of p.content; track match.id) {
+      <tr>
+        <td>{{ match.kickoff | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ match.round }}</td>
+        <td>{{ match.homeTeam }}</td>
+        <td>
+          <a [routerLink]="['/matches', match.id]">
+            @if (match.status === 'FINISHED') { {{ match.homeScore }} – {{ match.awayScore }} } @else { details }
+          </a>
+        </td>
+        <td>{{ match.awayTeam }}</td>
+        <td><span class="badge" [class.badge-green]="match.status === 'FINISHED'">{{ match.status | matchStatus }}</span></td>
+        @if (auth.isAdmin()) {
+          <td class="actions">
+            <a class="btn btn-light" [routerLink]="['/admin/matches', match.id, 'edit']">Edit</a>
+            <button class="btn btn-danger" (click)="delete(match)">Delete</button>
+          </td>
+        }
+      </tr>
+    } @empty {
+      <tr><td colspan="7" class="muted">No match found.</td></tr>
+    }
+  </table>
+
+  <div class="pagination">
+    <button class="btn btn-light" [disabled]="p.page === 0" (click)="goToPage(p.page - 1)">← Previous</button>
+    <span>Page {{ p.page + 1 }} / {{ p.totalPages || 1 }} · {{ p.totalElements }} matches</span>
+    <button class="btn btn-light" [disabled]="p.page + 1 >= p.totalPages" (click)="goToPage(p.page + 1)">Next →</button>
+  </div>
+}

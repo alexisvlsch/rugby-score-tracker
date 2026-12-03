@@ -1,0 +1,16 @@
+<h1>My matches</h1>
+
+<p>
+  Following:
+  @for (team of auth.user()?.favoriteTeams; track team.id) {
+    <a class="badge badge-green" [routerLink]="['/teams', team.id]">{{ team.name }}</a>
+  } @empty {
+    <span class="muted">no team yet. Open a <a routerLink="/teams">team page</a> and click "Follow".</span>
+  }
+</p>
+
+<div class="grid">
+  @for (match of matches(); track match.id) {
+    <app-match-card [match]="match" />
+  }
+</div>

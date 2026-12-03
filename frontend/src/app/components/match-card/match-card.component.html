@@ -1,0 +1,13 @@
+<a class="card match-card" [routerLink]="['/matches', match.id]">
+  <div class="muted">Round {{ match.round }} · {{ match.kickoff | date: 'EEE d MMM, HH:mm' }}</div>
+  <div class="score-line">
+    <span class="team" [class.winner]="match.status === 'FINISHED' && match.homeScore! > match.awayScore!">{{ match.homeTeam }}</span>
+    @if (match.status === 'FINISHED') {
+      <span class="score">{{ match.homeScore }} – {{ match.awayScore }}</span>
+    } @else {
+      <span class="score muted">vs</span>
+    }
+    <span class="team right" [class.winner]="match.status === 'FINISHED' && match.awayScore! > match.homeScore!">{{ match.awayTeam }}</span>
+  </div>
+  <span class="badge" [class.badge-green]="match.status === 'FINISHED'">{{ match.status | matchStatus }}</span>
+</a>

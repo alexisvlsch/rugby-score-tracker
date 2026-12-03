@@ -1,0 +1,36 @@
+<div class="title-row">
+  <div class="competition-title">
+    @if (logoUrl()) {
+      <img [src]="logoUrl()" alt="Competition logo" height="56" />
+    }
+    <h1>Standings @if (competition(); as c) { <span class="muted">· {{ c.name }} {{ c.season }}</span> }</h1>
+  </div>
+  <button class="btn btn-primary" (click)="downloadPdf()">⬇ Download PDF</button>
+</div>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<table class="table standings">
+  <tr>
+    <th>#</th><th class="left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th>
+    <th>PF</th><th>PA</th><th>Diff</th><th>BP</th><th>Pts</th>
+  </tr>
+  @for (row of rows(); track row.teamId) {
+    <tr [class.top]="row.rank <= 6">
+      <td>{{ row.rank }}</td>
+      <td class="left"><a [routerLink]="['/teams', row.teamId]">{{ row.team }}</a></td>
+      <td>{{ row.played }}</td>
+      <td>{{ row.won }}</td>
+      <td>{{ row.drawn }}</td>
+      <td>{{ row.lost }}</td>
+      <td>{{ row.pointsFor }}</td>
+      <td>{{ row.pointsAgainst }}</td>
+      <td>{{ row.pointsDifference > 0 ? '+' : '' }}{{ row.pointsDifference }}</td>
+      <td>{{ row.bonusPoints }}</td>
+      <td><strong>{{ row.points }}</strong></td>
+    </tr>
+  }
+</table>
+<p class="muted small">Win 4, draw 2, loss 0. Bonus: +1 for 3 tries more than the opponent, +1 for a loss by 5 points or fewer. The top 6 qualify for the play-offs.</p>

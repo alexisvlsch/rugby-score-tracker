@@ -1,0 +1,30 @@
+<h1>Welcome, {{ auth.user()?.username }}</h1>
+
+<div class="two-columns">
+  <section>
+    <h2>Latest matches</h2>
+    <div class="grid">
+      @for (match of matches(); track match.id) {
+        <app-match-card [match]="match" />
+      } @empty {
+        <p class="muted">No match yet.</p>
+      }
+    </div>
+    <a routerLink="/matches">All matches →</a>
+  </section>
+
+  <section>
+    <h2>Top 5</h2>
+    <table class="table">
+      <tr><th>#</th><th>Team</th><th>Pts</th></tr>
+      @for (row of top5(); track row.teamId) {
+        <tr>
+          <td>{{ row.rank }}</td>
+          <td><a [routerLink]="['/teams', row.teamId]">{{ row.team }}</a></td>
+          <td><strong>{{ row.points }}</strong></td>
+        </tr>
+      }
+    </table>
+    <a routerLink="/standings">Full standings →</a>
+  </section>
+</div>

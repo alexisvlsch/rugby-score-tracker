@@ -1,0 +1,33 @@
+<a routerLink="/matches">← Back to matches</a>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (match(); as m) {
+  <div class="card match-detail">
+    <div class="muted">{{ m.competition }} · Round {{ m.round }} · {{ m.kickoff | date: 'EEEE d MMMM y, HH:mm' }}</div>
+
+    <div class="big-score">
+      <a [routerLink]="['/teams', m.homeTeamId]">{{ m.homeTeam }}</a>
+      @if (m.status === 'FINISHED') {
+        <span>{{ m.homeScore }} – {{ m.awayScore }}</span>
+      } @else {
+        <span class="muted">vs</span>
+      }
+      <a [routerLink]="['/teams', m.awayTeamId]">{{ m.awayTeam }}</a>
+    </div>
+
+    @if (m.status === 'FINISHED') {
+      <p class="muted">Tries: {{ m.homeTries }} – {{ m.awayTries }}</p>
+    }
+    <span class="badge" [class.badge-green]="m.status === 'FINISHED'">{{ m.status | matchStatus }}</span>
+
+    @if (auth.isAdmin()) {
+      <div class="actions">
+        <a class="btn btn-primary" [routerLink]="['/admin/matches', m.id, 'edit']">Edit / enter score</a>
+        <button class="btn btn-danger" (click)="delete(m)">Delete</button>
+      </div>
+    }
+  </div>
+}

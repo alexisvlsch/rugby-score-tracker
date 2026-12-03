@@ -1,0 +1,62 @@
+<a routerLink="/matches">← Back to matches</a>
+
+<div class="card form-card wide">
+  <h1>{{ isEdit ? 'Edit match' : 'New match' }}</h1>
+
+  <form #matchForm="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <label>Competition
+        <select name="competitionId" [(ngModel)]="match.competitionId" required>
+          @for (c of competitions(); track c.id) {
+            <option [ngValue]="c.id">{{ c.name }} {{ c.season }}</option>
+          }
+        </select>
+      </label>
+      <label>Round
+        <input name="round" type="number" min="1" [(ngModel)]="match.round" required />
+      </label>
+      <label>Kick-off
+        <input name="kickoff" type="datetime-local" [(ngModel)]="match.kickoff" required />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Home team
+        <select name="homeTeamId" [(ngModel)]="match.homeTeamId" required>
+          @for (t of teams(); track t.id) {
+            <option [ngValue]="t.id">{{ t.name }}</option>
+          }
+        </select>
+      </label>
+      <label>Away team
+        <select name="awayTeamId" [(ngModel)]="match.awayTeamId" required>
+          @for (t of teams(); track t.id) {
+            <option [ngValue]="t.id">{{ t.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <label>Status
+      <select name="status" [(ngModel)]="match.status">
+        <option value="SCHEDULED">Upcoming</option>
+        <option value="FINISHED">Finished (enter the score)</option>
+      </select>
+    </label>
+
+    @if (match.status === 'FINISHED') {
+      <div class="form-row">
+        <label>Home score <input name="homeScore" type="number" min="0" [(ngModel)]="match.homeScore" required /></label>
+        <label>Away score <input name="awayScore" type="number" min="0" [(ngModel)]="match.awayScore" required /></label>
+        <label>Home tries <input name="homeTries" type="number" min="0" [(ngModel)]="match.homeTries" required /></label>
+        <label>Away tries <input name="awayTries" type="number" min="0" [(ngModel)]="match.awayTries" required /></label>
+      </div>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button class="btn btn-primary" type="submit" [disabled]="matchForm.invalid">Save</button>
+  </form>
+</div>

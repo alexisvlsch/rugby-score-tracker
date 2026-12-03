@@ -1,0 +1,34 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--navy);
+  color: white;
+}
+.brand {
+  color: white;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+}
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+nav a.active,
+nav a:hover {
+  color: white;
+  border-bottom: 2px solid var(--green);
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}

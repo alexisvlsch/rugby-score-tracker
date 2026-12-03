@@ -1,0 +1,10 @@
+<h1>Teams</h1>
+
+<div class="grid">
+  @for (team of teams(); track team.id) {
+    <a class="card team-card" [routerLink]="['/teams', team.id]">
+      <strong>{{ team.name }}</strong>
+      <span class="muted">{{ team.city }} · {{ team.stadium }}</span>
+    </a>
+  }
+</div>

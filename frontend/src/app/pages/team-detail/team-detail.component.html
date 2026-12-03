@@ -1,0 +1,32 @@
+<a routerLink="/teams">← Back to teams</a>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (team(); as t) {
+  <div class="card team-header">
+    @if (logoUrl()) {
+      <img [src]="logoUrl()" alt="Logo" width="72" height="72" />
+    }
+    <div>
+      <h1>{{ t.name }}</h1>
+      <p class="muted">{{ t.city }} · {{ t.stadium }}</p>
+    </div>
+    <button class="btn" [class.btn-primary]="!isFavorite()" [class.btn-light]="isFavorite()" (click)="toggleFavorite()">
+      {{ isFavorite() ? '★ Following' : '☆ Follow' }}
+    </button>
+  </div>
+
+  <h2>Roster ({{ players().length }} players)</h2>
+  <table class="table">
+    <tr><th class="left">Player</th><th class="left">Position</th><th>Nationality</th></tr>
+    @for (p of players(); track p.id) {
+      <tr>
+        <td class="left">{{ p.firstName }} <strong>{{ p.lastName }}</strong></td>
+        <td class="left">{{ p.position }}</td>
+        <td>{{ p.nationality }}</td>
+      </tr>
+    }
+  </table>
+}
