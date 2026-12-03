@@ -1,9 +1,14 @@
+<p align="center"><img src="docs/logo.png" alt="Rugby Score Tracker" width="220"></p>
+
 # Rugby Score Tracker
 
-Backend of a web application for following the **French Top 14** (2026-27 season): fixtures, results, team rosters and a **standings table computed automatically** from match results with the official bonus-point rules.
+Web application for following the **French Top 14** (2026-27 season): fixtures, results, team rosters and a **standings table computed automatically** from match results with the official bonus-point rules.
 Competitions are modelled generically, so the same API can later cover the **2027 Rugby World Cup** (different bonus rules) without any schema change.
 
-Course project for *Advanced Java Programming* (PPKE ITK, 2026) - backend part. The Angular frontend uses this API.
+Course project for *Advanced Java Programming* and *Angular* (PPKE ITK, 2026):
+
+- **backend** (this folder): Spring Boot REST API, PostgreSQL, Flyway;
+- **frontend** (`frontend/`): Angular 22 single-page application using this API - see [`frontend/README.md`](frontend/README.md).
 
 ## Tech stack
 
@@ -16,6 +21,7 @@ Course project for *Advanced Java Programming* (PPKE ITK, 2026) - backend part. 
 | Build | Maven (wrapper included) |
 | Documentation | springdoc-openapi (Swagger UI) |
 | PDF | OpenPDF |
+| Frontend | Angular 22 (standalone components, signals, HttpClient, Router) |
 | Tests | JUnit 5, Mockito, MockMvc, Spring Security Test |
 
 ## How to run
@@ -58,7 +64,17 @@ At start-up Flyway creates the 7 tables and inserts all the initial data (migrat
 
 New USER accounts can be created with `POST /api/auth/register`.
 
-### 4. Run the tests
+### 4. Start the frontend (optional)
+
+Requires Node.js 22 or 24.
+
+```bash
+cd frontend
+npm install
+npx ng serve     # http://localhost:4200
+```
+
+### 5. Run the tests
 
 ```bash
 ./mvnw test     # Docker must be running: the integration tests use the real database
@@ -69,7 +85,7 @@ New USER accounts can be created with `POST /api/auth/register`.
 - **Matches - full CRUD** with validation (different teams, scores required for a finished match, no negative scores).
 - **Paginated and sorted match list**: `?page=0&limit=10&sort=kickoff,desc`, optional filters `competitionId` and `round`.
 - **Standings** computed on every request from finished matches - never stored, always up to date.
-- **Non-JSON resources:** standings as **PDF**, team logo as **PNG**.
+- **Non-JSON resources:** standings as **PDF** (competition and team logos, qualification / relegation zones, legend), team and competition logos as **PNG**.
 - **Teams and rosters** (639 real players of the 2026-27 squads).
 - **Accounts:** registration, `/me`, favourite teams and a personal "my matches" feed.
 - **Security:** HTTP Basic authentication, BCrypt password hashes, roles `USER` and `ADMIN`.
@@ -100,6 +116,7 @@ Ranking: points, then points difference. See `docs/standings-rules.png`.
 | GET | `/api/competitions` | USER | Competitions |
 | GET | `/api/competitions/{id}/standings` | USER | Standings (JSON) |
 | GET | `/api/competitions/{id}/standings.pdf` | USER | Standings (**PDF**) |
+| GET | `/api/competitions/{id}/logo` | USER | Competition logo (**PNG**) |
 | GET | `/api/teams` | USER | Teams |
 | GET | `/api/teams/{id}` | USER | Team details |
 | POST | `/api/teams` | ADMIN | Create a team |
@@ -112,7 +129,7 @@ Ranking: points, then points difference. See `docs/standings-rules.png`.
 | DELETE | `/api/users/me/favorites/{teamId}` | USER | Unfollow a team |
 | GET | `/api/users/me/matches` | USER | Matches of my favourite teams |
 
-"USER" means any logged-in account (USER or ADMIN). Full, always up-to-date documentation: Swagger UI.
+22 endpoints in total. "USER" means any logged-in account (USER or ADMIN). Full, always up-to-date documentation: Swagger UI.
 
 Example:
 
@@ -144,6 +161,18 @@ Flyway migrations (`src/main/resources/db/migration`):
 | `V3__seed_users.sql` | `admin` and `user` accounts (BCrypt hashes) |
 | `V4__seed_matches.sql` | **Invented** demo fixtures and scores (not real results) |
 | `V5__seed_players.sql` | 2026-27 squads exported from the official Top 14 website |
+
+## Logos
+
+Logos are plain PNG files read at runtime (a default shield is used when a file is missing):
+
+| File | Used for |
+| --- | --- |
+| `src/main/resources/images/logos/{teamId}.png` | team logo (ids 1 to 14, see `V2__seed_top14.sql`) |
+| `src/main/resources/images/competitions/{competitionId}.png` | competition logo (1 = Top 14) |
+| `src/main/resources/images/default-logo.png` | fallback |
+
+Files must be real PNG images (OpenPDF cannot read WEBP or SVG).
 
 ## Project structure
 
@@ -178,11 +207,11 @@ src/main/java/org/ppke/itk/rugbyscoretracker
 
 ## Use of AI
 
-This project was built with the help of an AI assistant: **Claude (Anthropic)**, used as a chat assistant (Claude app, Cowork mode).
+This project was built with the help of an AI assistant: **Claude (Anthropic)**, used as a chat assistant.
 It was used to:
 
 - draft and structure the project specification and produce the diagrams;
-- generate a first version of the code (Flyway migrations, entities, services, controllers, tests), which I then integrated, ran, tested and adjusted;
+- generate a first version of the code (Flyway migrations, entities, services, controllers, tests, PDF layout, Angular frontend), which I then integrated, ran, tested and adjusted;
 - help with environment issues (JDK version, Maven, IntelliJ, Docker) and explain Spring concepts.
 
 No autonomous coding agent was given access to the repository: every change was copied, compiled, run and tested by me. I reviewed the whole code base and can explain every part of it.
