@@ -1693,6 +1693,26 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "logo",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/competitions/1/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "competitions",
+                        "1",
+                        "logo"
+                      ]
+                    }
+                  },
+                  "response": []
                 }
               ]
             },
